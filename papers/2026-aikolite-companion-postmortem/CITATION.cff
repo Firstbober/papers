@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "An Autobiographical Post-Mortem of a Continuous LLM Companion"
+message: "If you use this paper, taxonomy, or rubric, please cite it as below."
+authors:
+  - family-names: "Szpilczyński"
+    given-names: "Szczepan"
+    orcid: "https://orcid.org/0009-0006-9595-2996"
+doi: "10.5281/zenodo.25500049"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/Firstbober/papers"
+date-released: "2026-12-21"
+keywords:
+  - "AI companions"
+  - "large language models"
+  - "autobiographical design"
+  - "autonomous agents"
+  - "LLM evaluation"
+  - "failure analysis"

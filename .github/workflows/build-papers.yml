@@ -1,0 +1,47 @@
+name: Build Typst Papers
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*", "*-v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install serif fonts
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-urw-base35
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: latest
+
+      - name: Compile all papers
+        run: |
+          mkdir -p dist
+          for entry in papers/*/main.typ; do
+            slug=$(basename "$(dirname "$entry")")
+            echo "Compiling $slug..."
+            typst compile --root . "$entry" "dist/${slug}.pdf"
+          done
+
+      - name: Upload PDF artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-papers
+          path: dist/*.pdf
+
+      - name: Attach PDFs to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.pdf
